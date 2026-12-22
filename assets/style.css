@@ -92,6 +92,7 @@ ul,ol{list-style:none}
 .menu-foot p{font-size:14px;color:#c9d3e2;letter-spacing:.04em}
 .menu-tel{display:block;font-family:var(--serif);font-size:34px;font-weight:700;color:#fff;margin:4px 0 16px;letter-spacing:.01em}
 .menu-foot .btn{width:100%}
+.menu-foot .btn + .btn{margin-top:8px}
 
 /* ---------- Bottom fixed bar ---------- */
 .bottom-bar{
@@ -110,6 +111,8 @@ ul,ol{list-style:none}
 .bb-call span{font-size:11px;font-weight:600;color:var(--gold-2);letter-spacing:.04em}
 .bb-call strong{font-size:19px;letter-spacing:.02em}
 .bb-reserve{background:linear-gradient(135deg,#e3c992,#b8945a);color:#13233d;box-shadow:0 6px 16px rgba(184,148,90,.3)}
+.bb-reserve span{font-size:11px;font-weight:700;letter-spacing:.02em;color:#4a3a1f}
+.bb-reserve strong{font-size:19px;letter-spacing:-.01em}
 
 /* ---------- Buttons ---------- */
 .btn{
@@ -125,6 +128,7 @@ ul,ol{list-style:none}
 .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06)}
 .btn-line{border-color:var(--navy);color:var(--navy);background:#fff}
 .btn-block{display:flex;width:100%}
+.btn-wide{grid-column:1/-1}
 
 /* ---------- Type & section ---------- */
 .eyebrow{
@@ -380,6 +384,7 @@ table.tbl tfoot td{background:var(--ivory);font-weight:800;color:var(--navy)}
 .call-box p{color:#c8d4e4;font-size:15.5px;line-height:1.6}
 .call-box .actions{display:grid;grid-template-columns:1.1fr 1fr;gap:9px;margin-top:18px}
 .call-box .actions .btn{padding:0 10px;font-size:17px}
+.call-box .actions .btn-wide{padding:0 14px}
 .map-box{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#e9eef5;box-shadow:var(--shadow)}
 .map-box img{width:100%;height:auto}
 .map-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -453,8 +458,9 @@ table.tbl tfoot td{background:var(--ivory);font-weight:800;color:var(--navy)}
   .hero-in{padding:130px 32px 44px}
   .hero-sub{font-size:20px}
   .hero-chips span{height:38px;font-size:15px;padding:0 15px}
-  .hero-cta{grid-template-columns:auto auto;justify-content:start}
-  .hero-cta .btn{padding:0 30px}
+  .hero-cta{grid-template-columns:auto auto auto;justify-content:start;max-width:none}
+  .hero-cta .btn{padding:0 26px;white-space:nowrap}
+  .hero-cta .btn-wide{grid-column:auto}
   .hero-facts strong{font-size:24px}
   .hero-facts span{font-size:13px}
   .hero-facts div{padding:16px 10px}
