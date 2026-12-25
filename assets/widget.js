@@ -585,7 +585,7 @@
     if (!a) return;
     if (root.contains(a)) return;
     var href = a.getAttribute("href") || "";
-    if (href.indexOf("naver.me/xEX4ZdLd") !== -1) {
+    if (href.indexOf("naver.me/xEX4ZdLd") !== -1 || a.hasAttribute("data-hv-open-visit")) {
       e.preventDefault();
       openVisit();
     }
