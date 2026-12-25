@@ -18,26 +18,80 @@ body.hv-lock{overflow:hidden}
 .hv-root button{font-family:var(--sans)}
 .hv-root :focus-visible{outline:2px solid rgba(198,163,96,.8);outline-offset:2px}
 
-/* ───────── 플로팅 도크 버튼 (네이비 + 골드) ───────── */
+/* ───────── 플로팅 도크 버튼 (네이비 + 골드 · 24시간 반짝이) ───────── */
 .hv-fab{
   position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:90;
-  display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 18px 0 6px;border-radius:20px;
-  border:1px solid rgba(198,163,96,.7);
+  display:inline-flex;align-items:center;gap:8px;height:58px;padding:0 14px 0 6px;border-radius:20px;
+  border:1px solid rgba(198,163,96,.8);
   background:linear-gradient(150deg,#1a3a66 0%,#0f2340 55%,#0a1830 100%);
-  color:#fff;cursor:pointer;letter-spacing:-.01em;
-  box-shadow:0 12px 28px rgba(10,24,48,.36),inset 0 1px 0 rgba(255,255,255,.08);
+  color:#fff;cursor:pointer;letter-spacing:-.01em;overflow:visible;isolation:isolate;
+  box-shadow:0 12px 28px rgba(10,24,48,.36),inset 0 1px 0 rgba(255,255,255,.08),0 0 16px rgba(198,163,96,.24),0 0 0 1px rgba(227,207,163,.12);
   -webkit-tap-highlight-color:transparent;
 }
 .hv-fab:active{transform:translateY(1px)}
+
+/* 사선 골드 화이트 쉬머 (약 3초 주기) */
+.hv-fab-sheen{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.hv-fab-sheen::before{
+  content:"";position:absolute;top:-45%;bottom:-45%;left:-70%;width:46%;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(227,207,163,.14) 22%,rgba(255,249,229,.62) 50%,rgba(227,207,163,.18) 78%,rgba(255,255,255,0) 100%);
+  transform:translateX(0) skewX(-22deg);opacity:0;
+  animation:hvFabSheen 3s cubic-bezier(.4,0,.2,1) infinite;
+}
+
+/* 아바타 원 테두리 — 샴페인 골드 펄스 링 */
 .hv-fab-ic{
+  position:relative;z-index:1;
   width:46px;height:46px;border-radius:50%;flex:0 0 auto;overflow:hidden;
   border:1.5px solid var(--hv-gold);background:#fff;
-  box-shadow:0 4px 12px rgba(0,0,0,.28);
+  box-shadow:0 4px 12px rgba(0,0,0,.28),0 0 0 0 rgba(227,207,163,.6),0 0 8px rgba(198,163,96,.35);
+  animation:hvFabRing 2.8s ease-in-out infinite;
 }
 .hv-fab-ic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.hv-fab-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;text-align:left}
-.hv-fab-txt small{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#e3cfa3}
+
+/* 문구 — 초록 라이브 점 + 24시간 상담대기중! / AI 안내 */
+.hv-fab-txt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.16;text-align:left;white-space:nowrap}
+.hv-fab-txt small{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;letter-spacing:.01em;color:#f3e1b8;text-shadow:0 0 8px rgba(227,207,163,.4)}
+.hv-fab-live{
+  width:6px;height:6px;border-radius:50%;flex:0 0 auto;background:#4be18a;
+  box-shadow:0 0 0 0 rgba(75,225,138,.6),0 0 6px rgba(75,225,138,.85);
+  animation:hvLivePulse 1.8s ease-in-out infinite;
+}
 .hv-fab-txt strong{font-size:14.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+
+/* 4각 반짝이 별 3개 (시차 twinkle) */
+.hv-fab-sparkle{
+  position:absolute;z-index:2;pointer-events:none;color:#f8ebcb;
+  filter:drop-shadow(0 0 4px rgba(227,207,163,.9));
+  opacity:0;transform:scale(.3) rotate(0deg);
+  animation:hvFabTwinkle 2.6s ease-in-out infinite;
+}
+.hv-fab-sparkle svg{display:block;width:100%;height:100%}
+.hv-sp1{top:-8px;right:-5px;width:15px;height:15px;animation-delay:.15s}
+.hv-sp2{top:-6px;left:-6px;width:10px;height:10px;animation-delay:1.2s;animation-duration:2.9s}
+.hv-sp3{right:-4px;bottom:-5px;width:9px;height:9px;color:#fff5dc;animation-delay:1.95s;animation-duration:3.2s}
+
+@keyframes hvFabSheen{
+  0%,58%{transform:translateX(0) skewX(-22deg);opacity:0}
+  62%{opacity:1}
+  86%{transform:translateX(390%) skewX(-22deg);opacity:1}
+  92%,100%{transform:translateX(390%) skewX(-22deg);opacity:0}
+}
+@keyframes hvFabRing{
+  0%,100%{box-shadow:0 4px 12px rgba(0,0,0,.28),0 0 0 0 rgba(227,207,163,.62),0 0 8px rgba(198,163,96,.35)}
+  55%{box-shadow:0 4px 12px rgba(0,0,0,.28),0 0 0 5px rgba(227,207,163,0),0 0 16px rgba(227,207,163,.55)}
+}
+@keyframes hvLivePulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(75,225,138,.55),0 0 5px rgba(75,225,138,.75);opacity:1}
+  50%{box-shadow:0 0 0 4px rgba(75,225,138,0),0 0 8px rgba(75,225,138,.95);opacity:.72}
+}
+@keyframes hvFabTwinkle{
+  0%,100%{opacity:0;transform:scale(.25) rotate(0deg)}
+  18%{opacity:1;transform:scale(1.1) rotate(16deg)}
+  36%{opacity:.12;transform:scale(.6) rotate(34deg)}
+  52%{opacity:1;transform:scale(.95) rotate(46deg)}
+  72%{opacity:0;transform:scale(.3) rotate(58deg)}
+}
 
 /* ───────── 분양 안내 어시스턴트 모달 ───────── */
 .hv-bot-modal{position:fixed;inset:0;z-index:300;display:flex;justify-content:center;align-items:stretch}
@@ -358,12 +412,18 @@ body.hv-lock{overflow:hidden}
   .hv-time-btn{height:38px}
 }
 @media (min-width:820px){
-  .hv-fab{right:28px;bottom:104px;height:60px;padding:0 20px 0 7px;gap:11px}
+  .hv-fab{right:28px;bottom:104px;height:60px;padding:0 18px 0 7px;gap:10px}
   .hv-fab-ic{width:48px;height:48px}
-  .hv-fab-txt small{font-size:10px}
+  .hv-fab-txt small{font-size:10.5px}
   .hv-fab-txt strong{font-size:15px}
+  .hv-sp1{width:17px;height:17px}
+  .hv-sp2{width:11px;height:11px}
+  .hv-sp3{width:10px;height:10px}
 }
 @media (prefers-reduced-motion:reduce){
   .hv-bot-panel,.hv-visit-panel,.hv-vm-step{animation:none}
   .hv-switch::after,.hv-switch{transition:none}
+  .hv-fab-ic,.hv-fab-live,.hv-fab-sparkle{animation:none}
+  .hv-fab-sheen::before{animation:none;display:none}
+  .hv-fab-sparkle{opacity:.9;transform:none}
 }
