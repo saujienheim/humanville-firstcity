@@ -28,34 +28,19 @@ body.hv-lock{overflow:hidden}
 .hv-fab:active{transform:translateY(1px)}
 .hv-fab :focus-visible,.hv-fab:focus-visible{outline:2px solid rgba(198,163,96,.85);outline-offset:4px;border-radius:16px}
 
-/* 위: 원형 아바타(샴페인 골드 링 + 펄스 링 + 회전 골드 글린트) + 초록 라이브 점 */
-.hv-fab-top{position:relative;z-index:1;display:block;width:54px;height:54px;flex:0 0 auto}
-.hv-fab-ic{
-  position:relative;z-index:1;display:block;width:54px;height:54px;border-radius:50%;overflow:hidden;
-  border:2px solid var(--hv-gold);background:#163056;
-  box-shadow:0 5px 14px rgba(10,24,48,.42),0 0 0 0 rgba(227,207,163,.65),0 0 12px rgba(198,163,96,.45);
-  animation:hvFabRing 2.8s ease-in-out infinite;
-}
-.hv-fab-ic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.hv-fab-top::after{
-  content:"";position:absolute;inset:-4px;border-radius:50%;z-index:2;pointer-events:none;
-  background:conic-gradient(from 0deg,rgba(255,246,220,0) 0deg,rgba(255,246,220,.95) 26deg,rgba(227,207,163,.25) 52deg,rgba(255,246,220,0) 86deg,rgba(255,246,220,0) 360deg);
-  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 1.6px));
-  mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 1.6px));
-  animation:hvFabOrbit 3.4s linear infinite;
-}
-.hv-fab-live{
-  position:absolute;z-index:4;right:-2px;bottom:11px;width:14px;height:14px;border-radius:50%;
-  background:#4be18a;border:2.5px solid #faf8f4;
-  box-shadow:0 0 0 0 rgba(75,225,138,.6),0 0 8px rgba(75,225,138,.9);
-  animation:hvLivePulse 1.8s ease-in-out infinite;
+/* 위: 배경 원·테두리 없는 투명 로봇 (샴페인 골드 글로우 펄스) — 배지 위에 살짝 걸침 */
+.hv-fab-top{position:relative;z-index:1;display:block;width:64px;height:auto;line-height:0;margin-bottom:-12px}
+.hv-fab-top img{
+  display:block;width:64px;height:auto;max-width:none;background:none;border:0;border-radius:0;
+  filter:drop-shadow(0 5px 8px rgba(10,24,48,.38)) drop-shadow(0 0 6px rgba(227,207,163,.55));
+  animation:hvBotGlow 2.8s ease-in-out infinite;
 }
 
-/* 아래: 원 하단에 살짝 겹치는 네이비·골드 배지 — 24시간 상담대기중! / AI 안내 + 쉬머 */
+/* 아래: 로봇이 살짝 걸치는 네이비·골드 컴팩트 배지 — ● 24시간 대기중! / AI 상담 + 3초 쉬머 */
 .hv-fab-txt{
   position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:0;margin-top:-9px;padding:6px 9px 5px;border-radius:13px;
-  border:1px solid rgba(198,163,96,.85);
+  gap:0;padding:5px 8px 5px;border-radius:12px;
+  border:1px solid var(--hv-gold);
   background:linear-gradient(155deg,#1b3c69 0%,#0f2340 55%,#0a1830 100%);
   line-height:1.1;text-align:center;white-space:nowrap;overflow:hidden;isolation:isolate;
   box-shadow:0 8px 20px rgba(10,24,48,.38),inset 0 1px 0 rgba(255,255,255,.1),0 0 14px rgba(198,163,96,.24);
@@ -67,8 +52,13 @@ body.hv-lock{overflow:hidden}
   transform:translateX(0) skewX(-22deg);opacity:0;
   animation:hvFabSheen 3s cubic-bezier(.4,0,.2,1) infinite;
 }
-.hv-fab-txt small{position:relative;z-index:1;display:block;font-size:9.5px;font-weight:800;letter-spacing:-.01em;color:#f3e1b8;text-shadow:0 0 8px rgba(227,207,163,.45)}
+.hv-fab-txt small{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:4px;font-size:9.5px;font-weight:800;letter-spacing:-.01em;color:#f3e1b8;text-shadow:0 0 8px rgba(227,207,163,.45)}
 .hv-fab-txt strong{position:relative;z-index:1;display:block;margin-top:1px;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.hv-fab-live{
+  flex:0 0 auto;display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#4be18a;box-shadow:0 0 0 0 rgba(75,225,138,.65),0 0 4px rgba(75,225,138,.9);
+  animation:hvLivePulse 1.8s ease-in-out infinite;
+}
 
 /* 4각 반짝이 별 3개 (시차 twinkle) */
 .hv-fab-sparkle{
@@ -78,9 +68,9 @@ body.hv-lock{overflow:hidden}
   animation:hvFabTwinkle 2.6s ease-in-out infinite;
 }
 .hv-fab-sparkle svg{display:block;width:100%;height:100%}
-.hv-sp1{top:-8px;left:calc(50% + 6px);width:17px;height:17px;animation-delay:.15s}
-.hv-sp2{top:-6px;left:calc(50% - 37px);width:12px;height:12px;animation-delay:1.2s;animation-duration:2.9s}
-.hv-sp3{top:39px;left:calc(50% - 41px);width:11px;height:11px;color:#fff5dc;animation-delay:1.95s;animation-duration:3.2s}
+.hv-sp1{top:-3px;left:calc(50% + 12px);width:17px;height:17px;animation-delay:.15s}
+.hv-sp2{top:2px;left:calc(50% - 36px);width:12px;height:12px;animation-delay:1.2s;animation-duration:2.9s}
+.hv-sp3{top:56px;left:calc(50% - 42px);width:11px;height:11px;color:#fff5dc;animation-delay:1.95s;animation-duration:3.2s}
 
 @keyframes hvFabSheen{
   0%,58%{transform:translateX(0) skewX(-22deg);opacity:0}
@@ -88,14 +78,13 @@ body.hv-lock{overflow:hidden}
   86%{transform:translateX(390%) skewX(-22deg);opacity:1}
   92%,100%{transform:translateX(390%) skewX(-22deg);opacity:0}
 }
-@keyframes hvFabRing{
-  0%,100%{box-shadow:0 5px 14px rgba(10,24,48,.42),0 0 0 0 rgba(227,207,163,.65),0 0 12px rgba(198,163,96,.45)}
-  55%{box-shadow:0 5px 14px rgba(10,24,48,.42),0 0 0 7px rgba(227,207,163,0),0 0 20px rgba(227,207,163,.6)}
+@keyframes hvBotGlow{
+  0%,100%{filter:drop-shadow(0 5px 8px rgba(10,24,48,.38)) drop-shadow(0 0 6px rgba(227,207,163,.55))}
+  55%{filter:drop-shadow(0 5px 10px rgba(10,24,48,.4)) drop-shadow(0 0 15px rgba(227,207,163,.92))}
 }
-@keyframes hvFabOrbit{to{transform:rotate(360deg)}}
 @keyframes hvLivePulse{
-  0%,100%{box-shadow:0 0 0 0 rgba(75,225,138,.6),0 0 6px rgba(75,225,138,.85);opacity:1}
-  50%{box-shadow:0 0 0 5px rgba(75,225,138,0),0 0 10px rgba(75,225,138,.95);opacity:.75}
+  0%,100%{box-shadow:0 0 0 0 rgba(75,225,138,.65),0 0 4px rgba(75,225,138,.9);opacity:1}
+  50%{box-shadow:0 0 0 4px rgba(75,225,138,0),0 0 7px rgba(75,225,138,.95);opacity:.8}
 }
 @keyframes hvFabTwinkle{
   0%,100%{opacity:0;transform:scale(.25) rotate(0deg)}
@@ -120,10 +109,11 @@ body.hv-lock{overflow:hidden}
 .hv-bot-brand{display:flex;flex-direction:column;gap:2px;min-width:0}
 .hv-bot-id{display:flex;align-items:center;gap:10px;min-width:0}
 .hv-bot-avatar{
-  flex:0 0 auto;width:40px;height:40px;border-radius:50%;overflow:hidden;
-  border:1.5px solid var(--hv-gold);background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.28);
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:38px;height:46px;
+  border:0;border-radius:0;background:none;overflow:visible;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.35)) drop-shadow(0 0 6px rgba(227,207,163,.4));
 }
-.hv-bot-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.hv-bot-avatar img{display:block;width:38px;height:auto;max-width:none;background:none;border:0;border-radius:0}
 .hv-bot-eyebrow{font-size:9.5px;font-weight:700;letter-spacing:.14em;color:#e3cfa3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hv-bot-head strong{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
 .hv-x{
@@ -425,19 +415,19 @@ body.hv-lock{overflow:hidden}
 }
 @media (min-width:820px){
   .hv-fab{right:26px;bottom:104px}
-  .hv-fab-top,.hv-fab-ic{width:58px;height:58px}
-  .hv-fab-txt{margin-top:-10px;padding:6px 11px 5px;border-radius:14px}
+  .hv-fab-top{width:68px;margin-bottom:-13px}
+  .hv-fab-top img{width:68px}
+  .hv-fab-txt{padding:5px 8px 5px;border-radius:13px}
   .hv-fab-txt small{font-size:10px}
   .hv-fab-txt strong{font-size:12.5px}
-  .hv-sp1{top:-8px;left:calc(50% + 6px);width:17px;height:17px}
-  .hv-sp2{top:-6px;left:calc(50% - 38px);width:12px;height:12px}
-  .hv-sp3{top:42px;left:calc(50% - 43px);width:12px;height:12px}
+  .hv-sp1{top:-3px;left:calc(50% + 14px);width:17px;height:17px}
+  .hv-sp2{top:2px;left:calc(50% - 38px);width:12px;height:12px}
+  .hv-sp3{top:60px;left:calc(50% - 44px);width:12px;height:12px}
 }
 @media (prefers-reduced-motion:reduce){
   .hv-bot-panel,.hv-visit-panel,.hv-vm-step{animation:none}
   .hv-switch::after,.hv-switch{transition:none}
-  .hv-fab-ic,.hv-fab-live,.hv-fab-sparkle,.hv-fab-top::after{animation:none}
+  .hv-fab-top img,.hv-fab-live,.hv-fab-sparkle{animation:none}
   .hv-fab-sheen::before{animation:none;display:none}
-  .hv-fab-top::after{opacity:.45}
   .hv-fab-sparkle{opacity:.9;transform:none}
 }

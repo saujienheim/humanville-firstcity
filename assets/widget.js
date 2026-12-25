@@ -14,7 +14,7 @@
 
   var ICON_SPARK = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z" fill="currentColor"/><path d="M18.6 15.2l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z" fill="currentColor" opacity=".65"/></svg>';
   var ICON_SPARKLE = '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M12 0c.72 6.62 4.66 10.56 12 12-7.34 1.44-11.28 5.38-12 12-.72-6.62-4.66-10.56-12-12C7.34 10.56 11.28 6.62 12 0z" fill="currentColor"/></svg>';
-  var AVATAR_SRC = "assets/ai-bot-concierge.webp";
+  var AVATAR_SRC = "assets/ai-bot-cutout.webp";
   var ICON_PHONE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
   var ICON_MIC = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.8" width="6" height="10.6" rx="3"/><path d="M5.2 11a6.8 6.8 0 0 0 13.6 0"/><path d="M12 17.8v3.2"/></svg>';
   var ICON_SEND = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5.5"/><path d="M5.8 11.7L12 5.5l6.2 6.2"/></svg>';
@@ -151,15 +151,12 @@
   root.className = "hv-root";
   root.id = "hvRoot";
   root.innerHTML = [
-    '<button type="button" class="hv-fab" id="hvFab" aria-haspopup="dialog" aria-controls="hvBotModal" aria-expanded="false" aria-label="24시간 상담대기중 · 분양 안내 AI 어시스턴트 열기">',
-      '<span class="hv-fab-top">',
-        '<span class="hv-fab-ic"><img src="' + AVATAR_SRC + '" alt="" width="54" height="54"></span>',
-        '<i class="hv-fab-live" aria-hidden="true"></i>',
-      '</span>',
+    '<button type="button" class="hv-fab" id="hvFab" aria-haspopup="dialog" aria-controls="hvBotModal" aria-expanded="false" aria-label="24시간 대기중 · 분양 안내 AI 어시스턴트 열기">',
+      '<span class="hv-fab-top"><img src="' + AVATAR_SRC + '" alt="" width="64" height="77"></span>',
       '<span class="hv-fab-sparkle hv-sp1" aria-hidden="true">' + ICON_SPARKLE + '</span>',
       '<span class="hv-fab-sparkle hv-sp2" aria-hidden="true">' + ICON_SPARKLE + '</span>',
       '<span class="hv-fab-sparkle hv-sp3" aria-hidden="true">' + ICON_SPARKLE + '</span>',
-      '<span class="hv-fab-txt"><span class="hv-fab-sheen" aria-hidden="true"></span><small>24시간 상담대기중!</small><strong>AI 안내</strong></span>',
+      '<span class="hv-fab-txt"><span class="hv-fab-sheen" aria-hidden="true"></span><small><i class="hv-fab-live" aria-hidden="true"></i>24시간 대기중!</small><strong>AI 상담</strong></span>',
     '</button>',
 
     '<div class="hv-bot-modal" id="hvBotModal" role="dialog" aria-modal="true" aria-labelledby="hvBotTitle" hidden>',
@@ -167,7 +164,7 @@
       '<section class="hv-bot-panel" id="hvBotPanel" tabindex="-1">',
         '<header class="hv-bot-head">',
           '<div class="hv-bot-id">',
-            '<span class="hv-bot-avatar"><img src="' + AVATAR_SRC + '" alt="" width="40" height="40"></span>',
+            '<span class="hv-bot-avatar"><img src="' + AVATAR_SRC + '" alt="" width="38" height="46"></span>',
             '<div class="hv-bot-brand"><span class="hv-bot-eyebrow">CHEONAN HUMANVILL FIRST CITY</span><strong id="hvBotTitle">분양 안내 어시스턴트</strong></div>',
           '</div>',
           '<button type="button" class="hv-x" data-hv-close-bot aria-label="분양 안내 어시스턴트 닫기">×</button>',
