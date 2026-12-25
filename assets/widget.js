@@ -152,12 +152,14 @@
   root.id = "hvRoot";
   root.innerHTML = [
     '<button type="button" class="hv-fab" id="hvFab" aria-haspopup="dialog" aria-controls="hvBotModal" aria-expanded="false" aria-label="24시간 상담대기중 · 분양 안내 AI 어시스턴트 열기">',
-      '<span class="hv-fab-sheen" aria-hidden="true"></span>',
+      '<span class="hv-fab-top">',
+        '<span class="hv-fab-ic"><img src="' + AVATAR_SRC + '" alt="" width="54" height="54"></span>',
+        '<i class="hv-fab-live" aria-hidden="true"></i>',
+      '</span>',
       '<span class="hv-fab-sparkle hv-sp1" aria-hidden="true">' + ICON_SPARKLE + '</span>',
       '<span class="hv-fab-sparkle hv-sp2" aria-hidden="true">' + ICON_SPARKLE + '</span>',
       '<span class="hv-fab-sparkle hv-sp3" aria-hidden="true">' + ICON_SPARKLE + '</span>',
-      '<span class="hv-fab-ic"><img src="' + AVATAR_SRC + '" alt="" width="46" height="46"></span>',
-      '<span class="hv-fab-txt"><small><i class="hv-fab-live" aria-hidden="true"></i>24시간 상담대기중!</small><strong>AI 안내</strong></span>',
+      '<span class="hv-fab-txt"><span class="hv-fab-sheen" aria-hidden="true"></span><small>24시간 상담대기중!</small><strong>AI 안내</strong></span>',
     '</button>',
 
     '<div class="hv-bot-modal" id="hvBotModal" role="dialog" aria-modal="true" aria-labelledby="hvBotTitle" hidden>',
