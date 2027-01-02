@@ -191,9 +191,7 @@ body.home .site-header:not(.solid) .desktop-nav a::after{background:#A8823A}
 <main>
 <!-- HERO -->
   <section class="hero hero-curtain" id="heroCurtain">
-    <video class="hero-curtain-video" muted loop playsinline preload="auto" poster="assets/hero_curtain_poster.jpg" aria-hidden="true" tabindex="-1">
-      <source src="assets/hero_curtain.mp4" type="video/mp4">
-    </video>
+    <img id="heroCurtainImg" class="hero-curtain-video" src="assets/hero_curtain_poster.jpg" alt="" aria-hidden="true">
     <div class="hero-curtain-veil" aria-hidden="true"></div>
     <div class="hero-curtain-in">
       <span class="hvc-eyebrow">CHEONAN HUMANVILL FIRST CITY</span>
@@ -487,11 +485,12 @@ body.home .site-header:not(.solid) .desktop-nav a::after{background:#A8823A}
 })();
 </script>
 <script id="hvHeroJs">
-/* 메인 히어로 — 하얀 커튼 위 '따라락' 타이핑 */
+/* 메인 히어로 — 하얀 커튼(움직이는 WebP) 위 '따라락' 타이핑
+   초안정 버전: rAF 미사용, Date.now() + setInterval(40ms)만 사용 (ES5) */
 (function(){
   var hero=document.getElementById('heroCurtain');
   if(!hero)return;
-  var v=hero.querySelector('video');
+  var img=document.getElementById('heroCurtainImg');
 
   var lines=Array.prototype.slice.call(hero.querySelectorAll('.hvc-line[data-ht]'));
   if(!lines.length)return;
@@ -501,18 +500,19 @@ body.home .site-header:not(.solid) .desktop-nav a::after{background:#A8823A}
 
   /* 한 글자씩 span으로 분해 (HTML 원문은 그대로 두어 검색·복사 폴백 유지) */
   var chars=[];
-  lines.forEach(function(ln){
+  for(var li=0;li<lines.length;li++){
+    var ln=lines[li];
     var txt=ln.getAttribute('data-ht')||ln.textContent;
     ln.textContent='';
     var arr=[];
-    for(var i=0;i<txt.length;i++){
-      var s=document.createElement('span');
-      s.className='hvc-ch';
-      s.textContent=txt.charAt(i)===' '?'\u00A0':txt.charAt(i);
-      ln.appendChild(s); arr.push(s);
+    for(var ci=0;ci<txt.length;ci++){
+      var sp=document.createElement('span');
+      sp.className='hvc-ch';
+      sp.textContent=txt.charAt(ci)===' '?'\u00A0':txt.charAt(ci);
+      ln.appendChild(sp); arr.push(sp);
     }
     chars.push(arr);
-  });
+  }
 
   var cursor=document.createElement('span');
   cursor.className='hvc-cursor';
@@ -523,7 +523,7 @@ body.home .site-header:not(.solid) .desktop-nav a::after{background:#A8823A}
   /* 승인 시안 타임라인(초) — 1·2줄 세리프, 3·4줄 산세리프 */
   var T=[[0.50,1.40],[1.50,2.40],[2.70,3.70],[3.80,4.70]];
   var shown=[0,0,0,0];
-  var t0=0, raf=0, cursorLine=-1, cursorN=-1;
+  var started=false, t0=0, iv=0, cursorLine=-1, cursorN=-1;
   var inEye=false, inSpec=false, inCta=false;
   var END=5.9;
 
@@ -534,15 +534,15 @@ body.home .site-header:not(.solid) .desktop-nav a::after{background:#A8823A}
   }
   function placeCursor(idx,n,solid,alpha){
     if(idx!==cursorLine||n!==cursorN){
-      var ln=lines[idx], a=chars[idx];
-      ln.insertBefore(cursor,a[n]||null);
+      var ln2=lines[idx], a2=chars[idx];
+      ln2.insertBefore(cursor,a2[n]||null);
       cursorLine=idx; cursorN=n;
     }
     cursor.style.opacity=solid?String(alpha):'0';
   }
 
-  function frame(now){
-    var t=(now-t0)/1000;
+  function tick(){
+    var t=(Date.now()-t0)/1000;
     if(t>=0.20&&!inEye){inEye=true;eyebrow.classList.add('in');}
     for(var i=0;i<T.length;i++){
       var a=T[i][0], b=T[i][1], L=chars[i].length;
@@ -570,30 +570,27 @@ body.home .site-header:not(.solid) .desktop-nav a::after{background:#A8823A}
     }
     if(t>=4.90&&!inSpec){inSpec=true;spec.classList.add('in');}
     if(t>=5.20&&!inCta){inCta=true;cta.classList.add('in');}
-    if(t<END)raf=requestAnimationFrame(frame);
-    else cursor.style.opacity='0';
+    if(t>=END){
+      if(iv){clearInterval(iv);iv=0;}
+      cursor.style.opacity='0';
+    }
   }
 
   function start(){
-    if(t0)return;
-    t0=performance.now();
-    if(v){
-      try{v.muted=true;}catch(e){}
-      try{v.currentTime=0;}catch(e){}
-      try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
-    }
-    raf=requestAnimationFrame(frame);
+    if(started)return;
+    started=true;
+    /* 정지 포스터 → 움직이는 WebP 즉시 교체(쿼리로 캐시 우회, 0프레임부터 출발) */
+    if(img)img.src='assets/hero_curtain_anim.webp?r='+Date.now();
+    t0=Date.now();
+    tick();
+    iv=setInterval(tick,40);
   }
   window.__hvHeroStart=start;
 
-  /* 팝업(#hvPop)이 떠 있는 동안에는 커튼 영상도 0초에 정지.
-     닫히는 순간은 #hvPop close()가 유저 클릭과 같은 동기 콜 스택에서 window.__hvHeroStart()를 호출한다(iOS Safari 자동재생 허용). */
+  /* 팝업(#hvPop)이 떠 있는 동안에는 정지 포스터만 보여주고,
+     닫히는 순간 #hvPop close()가 같은 동기 스택에서 window.__hvHeroStart()를 호출한다. */
   var pop=document.getElementById('hvPop');
-  if(pop&&!pop.hidden){
-    if(v&&v.pause){try{v.pause();v.currentTime=0;}catch(e){}}
-  }else{
-    start();
-  }
+  if(!pop||pop.hidden)start();
 })();
 </script>
 </body>
