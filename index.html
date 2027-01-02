@@ -358,7 +358,7 @@ html.hvp-lock,html.hvp-lock body{overflow:hidden}
 <div class="hvp" id="hvPop" role="dialog" aria-modal="true" aria-label="천안 휴먼빌 퍼스트시티 이벤트 안내" hidden>
   <div class="hvp-dim" id="hvPopDim"></div>
   <div class="hvp-sheet">
-    <a class="hvp-link" href="visit.html">
+    <a class="hvp-link" href="https://naver.me/xEX4ZdLd" target="_blank" rel="noopener noreferrer" data-hv-open-visit aria-haspopup="dialog" aria-controls="hvVisitModal">
       <img src="assets/popup_event.png" alt="천안 휴먼빌 퍼스트시티 계약 시 축하금 지급 및 사전 방문예약 사은품 안내" width="1080" height="1400">
     </a>
     <div class="hvp-bar">
@@ -384,7 +384,7 @@ html.hvp-lock,html.hvp-lock body{overflow:hidden}
     pop.hidden=true;
     document.documentElement.classList.remove('hvp-lock');
   }
-  document.getElementById('hvPopClose').addEventListener('click',close);
+    var link=document.querySelector('#hvPop .hvp-link');if(link)link.addEventListener('click',function(){close();});document.getElementById('hvPopClose').addEventListener('click',close);
   document.getElementById('hvPopDim').addEventListener('click',close);
   document.getElementById('hvPopHide').addEventListener('click',function(){
     try{localStorage.setItem(KEY,String(Date.now()+86400000));}catch(e){}
