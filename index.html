@@ -41,6 +41,115 @@
 .hvp-close .x{font-size:16px;line-height:1}
 html.hvp-lock,html.hvp-lock body{overflow:hidden}
 </style>
+<style id="hvHeroCss">
+/* ===== 메인 히어로: 하얀 커튼 + 따라락 타이핑 (메인 전용) ===== */
+/* 스크롤 전 상단 헤더: 밝은 아이보리 반투명 바 + 딥네이비 로고·메뉴 */
+body.home .site-header:not(.solid){
+  background:linear-gradient(180deg,rgba(255,251,244,.90),rgba(255,251,244,.76));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 rgba(22,38,59,.10);
+}
+body.home .site-header:not(.solid) .brand img{content:url("assets/logo_dark.png")}
+body.home .site-header:not(.solid) .menu-btn span{background:#16263B}
+body.home .site-header:not(.solid) .desktop-nav a:not(.nav-cta){color:#16263B}
+body.home .site-header:not(.solid) .desktop-nav a::after{background:#A8823A}
+
+.hero.hero-curtain{
+  position:relative;min-height:100svh;height:100svh;background:#f3ede2;color:#16263B;
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;overflow:hidden;isolation:isolate;
+}
+.hero.hero-curtain::after{display:none}
+.hero-curtain-video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 40%;z-index:0;pointer-events:none;
+}
+.hero-curtain-veil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(252,250,245,0) 0%,
+    rgba(252,250,245,0) 7.8%,
+    rgba(252,250,245,.235) 17.7%,
+    rgba(252,250,245,.47) 27.6%,
+    rgba(252,250,245,.47) 72.9%,
+    rgba(252,250,245,.235) 81.1%,
+    rgba(252,250,245,0) 89.4%,
+    rgba(252,250,245,0) 100%);
+}
+.hero-curtain-in{
+  position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;
+  padding:calc(64px + env(safe-area-inset-top)) clamp(22px,6.8vw,32px) 88px;
+  display:flex;flex-direction:column;align-items:flex-start;
+}
+
+.hvc-eyebrow{
+  display:block;font-family:var(--sans);font-weight:700;
+  font-size:clamp(11px,2.78vw,15px);line-height:1.3;
+  letter-spacing:.30em;color:#A8823A;white-space:nowrap;
+  margin-bottom:clamp(8px,2.6vw,18px);
+  text-shadow:0 1px 8px rgba(255,252,246,.72);
+}
+.hero.hero-curtain .hvc-title{
+  margin:0;font-family:var(--serif);font-weight:800;
+  font-size:clamp(40px,10.7vw,84px);line-height:1.26;letter-spacing:-.04em;
+  text-shadow:0 1px 12px rgba(255,252,246,.85),0 0 3px rgba(255,252,246,.6);
+}
+.hvc-line{display:block}
+.hvc-l1{color:#16263B}
+.hvc-l2{color:#A8823A}
+.hvc-copy{
+  margin:clamp(18px,5.9vw,44px) 0 0;font-family:var(--sans);font-weight:700;
+  font-size:clamp(21px,5.75vw,40px);line-height:1.34;letter-spacing:-.035em;color:#16263B;
+  text-shadow:0 1px 12px rgba(255,252,246,.85),0 0 3px rgba(255,252,246,.6);
+}
+.hvc-spec{
+  margin:clamp(10px,2.9vw,22px) 0 0;font-family:var(--sans);font-weight:600;
+  font-size:clamp(12px,3vw,19px);line-height:1.5;letter-spacing:-.01em;
+  color:rgba(22,38,59,.84);
+  text-shadow:0 1px 8px rgba(255,252,246,.75);
+}
+.hvc-cta{margin-top:clamp(18px,5.2vw,34px)}
+.hvc-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:clamp(52px,13.4vw,62px);padding:0 clamp(22px,6.4vw,32px);border-radius:999px;
+  background:linear-gradient(180deg,#1E3552 0%,#101D2F 100%);
+  border:1px solid rgba(255,255,255,.14);color:#FCF8EF;
+  font-family:var(--sans);font-weight:800;font-size:clamp(16px,4.55vw,20px);
+  letter-spacing:-.025em;line-height:1;white-space:nowrap;text-decoration:none;
+  box-shadow:0 14px 30px rgba(22,38,59,.30),inset 0 1px 0 rgba(255,255,255,.16);
+  -webkit-tap-highlight-color:transparent;
+}
+.hvc-btn:active{transform:translateY(1px)}
+.hvc-arrow{display:inline-block;color:#DEBF82;font-weight:700;animation:hvcArrow 1.4s ease-in-out infinite}
+@keyframes hvcArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+
+/* 타이핑(JS) 상태 */
+#heroCurtain.hvc-anim .hvc-eyebrow{opacity:0;transform:translateY(14px)}
+#heroCurtain.hvc-anim .hvc-line .hvc-ch{opacity:0}
+#heroCurtain.hvc-anim .hvc-spec{opacity:0;transform:translateY(12px)}
+#heroCurtain.hvc-anim .hvc-cta{opacity:0;transform:translateY(26px)}
+#heroCurtain.hvc-anim .hvc-eyebrow.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+#heroCurtain.hvc-anim .hvc-spec.in{opacity:1;transform:none;transition:opacity .42s ease,transform .42s ease}
+#heroCurtain.hvc-anim .hvc-cta.in{opacity:1;transform:none;transition:opacity .5s ease,transform .52s cubic-bezier(.22,.7,.3,1)}
+#heroCurtain.hvc-anim .hvc-ch.on{opacity:1}
+.hvc-cursor{
+  display:inline-block;width:.085em;height:1.02em;margin-left:.05em;
+  border-radius:999px;background:#A8823A;vertical-align:-.09em;
+  opacity:0;pointer-events:none;
+}
+
+@media (min-width:820px){
+  .hero-curtain-in{padding-top:96px;padding-bottom:40px}
+  .hero-curtain-video{object-position:center 36%}
+}
+@media (prefers-reduced-motion:reduce){
+  #heroCurtain.hvc-anim .hvc-eyebrow,
+  #heroCurtain.hvc-anim .hvc-spec,
+  #heroCurtain.hvc-anim .hvc-cta{opacity:1;transform:none}
+  #heroCurtain.hvc-anim .hvc-line .hvc-ch{opacity:1}
+  .hvc-cursor{display:none}
+  .hvc-arrow{animation:none}
+}
+</style>
 </head>
 <body class="home">
 
@@ -88,34 +197,25 @@ html.hvp-lock,html.hvp-lock body{overflow:hidden}
 </div>
 
 <main>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <picture>
-        <source media="(max-width: 719px)" srcset="assets/hero_mobile.webp">
-        <img src="assets/hero_desktop.webp" alt="" width="1600" height="882">
-      </picture>
-    </div>
-    <div class="hero-in">
-      <span class="hero-tag">CHEONAN HUMANVILL FIRST CITY</span>
-      <h1>천안의 바람대로<br>가장 <em>휴먼빌</em>답게</h1>
-      <p class="hero-sub">성성호수공원 생활권, 약 2.5만 세대 새도시의 중심.<br>지하 3층~지상 33층 12개동, 총 1,541세대.</p>
-      <div class="hero-chips">
-        <span>총 1,541세대</span>
-        <span>지하 3층~지상 33층 · 12개동</span>
-        <span>전용 84㎡ A·B·C·D</span>
-        <span>2029년 5월 입주예정</span>
-      </div>
-      <div class="hero-cta">
-        <a class="btn btn-ghost" href="overview.html">사업개요 보기</a>
-      </div>
-    </div>
-    <div class="hero-bottom">
-      <div class="hero-facts">
-        <div><strong>1,541</strong><span>총 세대수</span></div>
-        <div><strong>12개동</strong><span>지하3~지상33층</span></div>
-        <div><strong>84㎡</strong><span>단일 평형 4타입</span></div>
-        <div><strong>2029.05</strong><span>입주예정</span></div>
+<!-- HERO -->
+  <section class="hero hero-curtain" id="heroCurtain">
+    <video class="hero-curtain-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero_curtain_poster.jpg" aria-hidden="true" tabindex="-1">
+      <source src="assets/hero_curtain.mp4" type="video/mp4">
+    </video>
+    <div class="hero-curtain-veil" aria-hidden="true"></div>
+    <div class="hero-curtain-in">
+      <span class="hvc-eyebrow">CHEONAN HUMANVILL FIRST CITY</span>
+      <h1 class="hvc-title">
+        <span class="hvc-line hvc-l1" data-ht="천안의 바람대로">천안의 바람대로</span>
+        <span class="hvc-line hvc-l2" data-ht="가장 휴먼빌답게">가장 휴먼빌답게</span>
+      </h1>
+      <p class="hvc-copy">
+        <span class="hvc-line hvc-l3" data-ht="실부담 계약금 0원 조건">실부담 계약금 0원 조건</span>
+        <span class="hvc-line hvc-l4" data-ht="실사용 약 40평대 특화설계">실사용 약 40평대 특화설계</span>
+      </p>
+      <p class="hvc-spec">성성호수공원 생활권 · 1,541세대 · 2029.05 입주예정</p>
+      <div class="hvc-cta">
+        <a class="hvc-btn" href="https://naver.me/xEX4ZdLd" data-hv-open-visit aria-haspopup="dialog" aria-controls="hvVisitModal">방문예약 · 조건 확인하기 <span class="hvc-arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -391,6 +491,117 @@ html.hvp-lock,html.hvp-lock body{overflow:hidden}
     close();
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});
+})();
+</script>
+<script id="hvHeroJs">
+/* 메인 히어로 — 하얀 커튼 위 '따라락' 타이핑 */
+(function(){
+  var hero=document.getElementById('heroCurtain');
+  if(!hero)return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)return; /* 정적 표시 */
+
+  var lines=Array.prototype.slice.call(hero.querySelectorAll('.hvc-line[data-ht]'));
+  if(!lines.length)return;
+  var eyebrow=hero.querySelector('.hvc-eyebrow');
+  var spec=hero.querySelector('.hvc-spec');
+  var cta=hero.querySelector('.hvc-cta');
+
+  /* 한 글자씩 span으로 분해 (HTML 원문은 그대로 두어 검색·복사 폴백 유지) */
+  var chars=[];
+  lines.forEach(function(ln){
+    var txt=ln.getAttribute('data-ht')||ln.textContent;
+    ln.textContent='';
+    var arr=[];
+    for(var i=0;i<txt.length;i++){
+      var s=document.createElement('span');
+      s.className='hvc-ch';
+      s.textContent=txt.charAt(i)===' '?'\u00A0':txt.charAt(i);
+      ln.appendChild(s); arr.push(s);
+    }
+    chars.push(arr);
+  });
+
+  var cursor=document.createElement('span');
+  cursor.className='hvc-cursor';
+  cursor.setAttribute('aria-hidden','true');
+
+  hero.classList.add('hvc-anim');
+
+  /* 승인 시안 타임라인(초) — 1·2줄 세리프, 3·4줄 산세리프 */
+  var T=[[0.50,1.40],[1.50,2.40],[2.70,3.70],[3.80,4.70]];
+  var shown=[0,0,0,0];
+  var t0=0, raf=0, cursorLine=-1, cursorN=-1;
+  var inEye=false, inSpec=false, inCta=false;
+  var END=5.9;
+
+  function setCh(i,n){
+    var a=chars[i];
+    for(var k=shown[i];k<n;k++)a[k].classList.add('on');
+    shown[i]=n;
+  }
+  function placeCursor(idx,n,solid,alpha){
+    if(idx!==cursorLine||n!==cursorN){
+      var ln=lines[idx], a=chars[idx];
+      ln.insertBefore(cursor,a[n]||null);
+      cursorLine=idx; cursorN=n;
+    }
+    cursor.style.opacity=solid?String(alpha):'0';
+  }
+
+  function frame(now){
+    var t=(now-t0)/1000;
+    if(t>=0.20&&!inEye){inEye=true;eyebrow.classList.add('in');}
+    for(var i=0;i<T.length;i++){
+      var a=T[i][0], b=T[i][1], L=chars[i].length;
+      var n=0;
+      if(t>=b)n=L;
+      else if(t>=a)n=Math.min(L,Math.ceil((t-a)/(b-a)*L-1e-9));
+      if(n>shown[i])setCh(i,n);
+    }
+    /* 커서 */
+    if(t<0.50||t>4.95){
+      cursor.style.opacity='0';
+    }else{
+      var idx=0;
+      for(var j=0;j<T.length;j++)if(t>=T[j][0])idx=j;
+      var solid=true, alpha=1;
+      if(t>=T[idx][1]){
+        var gap=(idx+1<T.length?T[idx+1][0]:4.92)-T[idx][1];
+        solid=gap<=0.22?true:(((t-T[idx][1])%0.72)<0.44);
+      }
+      if(idx===T.length-1&&t>T[idx][1]){
+        solid=t<4.80||(((t-T[idx][1])%0.72)<0.44);
+        if(t>4.80)alpha=Math.max(0,1-(t-4.80)/0.15);
+      }
+      placeCursor(idx,shown[idx],solid,alpha);
+    }
+    if(t>=4.90&&!inSpec){inSpec=true;spec.classList.add('in');}
+    if(t>=5.20&&!inCta){inCta=true;cta.classList.add('in');}
+    if(t<END)raf=requestAnimationFrame(frame);
+    else cursor.style.opacity='0';
+  }
+
+  function start(){
+    if(t0)return;
+    t0=performance.now();
+    raf=requestAnimationFrame(frame);
+  }
+
+  /* 팝업(#hvPop)이 떠 있으면 닫히는 순간부터, 아니면 진입 직후(0.2s)부터 시작 */
+  var pop=document.getElementById('hvPop');
+  if(pop&&!pop.hidden){
+    var mo=new MutationObserver(function(){
+      if(pop.hidden){mo.disconnect();start();}
+    });
+    mo.observe(pop,{attributes:true,attributeFilter:['hidden']});
+  }else{
+    start();
+  }
+
+  /* 배경 영상 자동재생 보조 (iOS 저전력 등 실패 시 포스터 유지) */
+  var v=hero.querySelector('video');
+  if(v&&v.play){try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
 })();
 </script>
 </body>
