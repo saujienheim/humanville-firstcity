@@ -199,7 +199,7 @@ body.home .site-header:not(.solid) .desktop-nav a::after{background:#A8823A}
 <main>
 <!-- HERO -->
   <section class="hero hero-curtain" id="heroCurtain">
-    <video class="hero-curtain-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero_curtain_poster.jpg" aria-hidden="true" tabindex="-1">
+    <video class="hero-curtain-video" muted loop playsinline preload="auto" poster="assets/hero_curtain_poster.jpg" aria-hidden="true" tabindex="-1">
       <source src="assets/hero_curtain.mp4" type="video/mp4">
     </video>
     <div class="hero-curtain-veil" aria-hidden="true"></div>
@@ -498,6 +498,7 @@ body.home .site-header:not(.solid) .desktop-nav a::after{background:#A8823A}
 (function(){
   var hero=document.getElementById('heroCurtain');
   if(!hero)return;
+  var v=hero.querySelector('video');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce)return; /* 정적 표시 */
 
@@ -585,23 +586,23 @@ body.home .site-header:not(.solid) .desktop-nav a::after{background:#A8823A}
   function start(){
     if(t0)return;
     t0=performance.now();
+    if(v&&v.play){try{v.currentTime=0;}catch(e){}try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
     raf=requestAnimationFrame(frame);
   }
 
-  /* 팝업(#hvPop)이 떠 있으면 닫히는 순간부터, 아니면 진입 직후(0.2s)부터 시작 */
+  /* 팝업(#hvPop)이 떠 있는 동안에는 커튼 영상도 0초에 정지, 닫히는 순간 영상+타이핑 동시 출발 */
   var pop=document.getElementById('hvPop');
   if(pop&&!pop.hidden){
+    if(v&&v.pause){try{v.pause();v.currentTime=0;}catch(e){}}
     var mo=new MutationObserver(function(){
       if(pop.hidden){mo.disconnect();start();}
     });
     mo.observe(pop,{attributes:true,attributeFilter:['hidden']});
+    /* iOS Safari 제스처 보장: 팝업 클릭으로 닫혔으면 클릭 직후 한 번 더 start() */
+    pop.addEventListener('click',function(){setTimeout(function(){if(pop.hidden)start();},0);});
   }else{
     start();
   }
-
-  /* 배경 영상 자동재생 보조 (iOS 저전력 등 실패 시 포스터 유지) */
-  var v=hero.querySelector('video');
-  if(v&&v.play){try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
 })();
 </script>
 </body>
