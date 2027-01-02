@@ -26,6 +26,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=20261228a">
 <link rel="stylesheet" href="assets/widget.css?v=20261230a">
+<style id="hvPopCss">
+/* 이벤트 팝업 (메인 전용) */
+.hvp{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:12px}
+.hvp-dim{position:absolute;inset:0;background:rgba(10,18,28,.72)}
+.hvp-sheet{position:relative;width:min(92vw,420px);max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);background:#fff}
+.hvp-link{display:block;flex:1 1 auto;min-height:0;line-height:0;background:#FCFAF5}
+.hvp-link img{width:100%;max-height:calc(88vh - 52px);max-height:calc(88dvh - 52px);height:auto;object-fit:contain;display:block;background:#FCFAF5}
+.hvp-bar{flex:none;height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px 0 16px;background:#fff;border-top:1px solid #e9e1d2}
+.hvp-hide,.hvp-close{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 10px;border:0;background:transparent;color:#16263B;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hvp-hide{padding-left:2px}
+.hvp-box{display:inline-block;width:16px;height:16px;border:1.5px solid #9aa3b0;border-radius:3px;background:#fff}
+.hvp-close{padding-right:12px;font-weight:700}
+.hvp-close .x{font-size:16px;line-height:1}
+html.hvp-lock,html.hvp-lock body{overflow:hidden}
+</style>
 </head>
 <body class="home">
 
@@ -339,7 +354,44 @@
   <div class="lb-scroll"><img id="lbImg" alt=""></div>
 </div>
 
+<!-- EVENT POPUP (메인 전용) -->
+<div class="hvp" id="hvPop" role="dialog" aria-modal="true" aria-label="천안 휴먼빌 퍼스트시티 이벤트 안내" hidden>
+  <div class="hvp-dim" id="hvPopDim"></div>
+  <div class="hvp-sheet">
+    <a class="hvp-link" href="visit.html">
+      <img src="assets/popup_event.png" alt="천안 휴먼빌 퍼스트시티 계약 시 축하금 지급 및 사전 방문예약 사은품 안내" width="1080" height="1400">
+    </a>
+    <div class="hvp-bar">
+      <button type="button" class="hvp-hide" id="hvPopHide"><span class="hvp-box" aria-hidden="true"></span>오늘 하루 보지 않기</button>
+      <button type="button" class="hvp-close" id="hvPopClose">닫기 <span class="x" aria-hidden="true">&#10005;</span></button>
+    </div>
+  </div>
+</div>
+
 <script src="assets/app.js?v=20261228a"></script>
 <script src="assets/widget.js?v=20261230a"></script>
+<script>
+(function(){
+  var pop=document.getElementById('hvPop');
+  if(!pop)return;
+  var KEY='hv_popup_hide_until';
+  var until=0;
+  try{until=Number(localStorage.getItem(KEY)||0)||0;}catch(e){}
+  if(until>Date.now())return;
+  pop.hidden=false;
+  document.documentElement.classList.add('hvp-lock');
+  function close(){
+    pop.hidden=true;
+    document.documentElement.classList.remove('hvp-lock');
+  }
+  document.getElementById('hvPopClose').addEventListener('click',close);
+  document.getElementById('hvPopDim').addEventListener('click',close);
+  document.getElementById('hvPopHide').addEventListener('click',function(){
+    try{localStorage.setItem(KEY,String(Date.now()+86400000));}catch(e){}
+    close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});
+})();
+</script>
 </body>
 </html>
